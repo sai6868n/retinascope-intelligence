@@ -1,0 +1,74 @@
+/* ==========================================================================
+   RETINAL OBSERVATORY — DESIGN TOKENS
+
+   Palette (named, per frontend-design brief):
+     --surface-void:      #0B0E11   near-black base, slightly blue-cool
+     --surface-panel:     #12161B   clinical panel surface
+     --surface-raised:    #181D24   raised/active panel
+     --line-hair:         #262D36   hairline dividers
+     --coral:             #E8734A   primary retinal orange/coral (identity color)
+     --amber:             #D9A441   lesion-finding amber
+     --cyan:              #4FB8C4   imaging/technical overlay cyan
+     --moss:              #5FAE72   accepted / non-referable
+     --rust:              #C9503B   referral / alert
+     --text-primary:      #EDE7DD   warm off-white
+     --text-muted:        #93998F   secondary warm-grey
+
+   Type:
+     Display/UI: 'Space Grotesk' — carries personality, used for
+       headings and the pipeline rail labels.
+     Technical/data: 'IBM Plex Mono' — measurements, confidence,
+       timestamps, resolutions, model metadata only.
+   ========================================================================== */
+
+:root {
+  --surface-void: #0B0E11;
+  --surface-panel: #12161B;
+  --surface-raised: #181D24;
+  --line-hair: #262D36;
+
+  --coral: #E8734A;
+  --coral-dim: #E8734A33;
+  --amber: #D9A441;
+  --cyan: #4FB8C4;
+  --moss: #5FAE72;
+  --rust: #C9503B;
+
+  --text-primary: #EDE7DD;
+  --text-muted: #93998F;
+  --text-faint: #5B615C;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--surface-void);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, #1a2128 0%, transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, #16191d 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+.mono { font-family: var(--font-mono); letter-spacing: 0.01em; }
+
+a { color: inherit; }
+
+::selection { background: var(--coral-dim); }
+
+/* Thin, restrained scrollbars — technical instrument feel */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-hair); border-radius: 4px; }

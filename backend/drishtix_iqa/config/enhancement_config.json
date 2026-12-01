@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "status": "INITIAL ENGINEERING CONFIGURATION",
+    "note": "Conservative parameters chosen to improve human visibility while preserving fine retinal structure. Not validated for any effect on diagnostic performance."
+  },
+
+  "working_resolution": {
+    "_note": "Enhancement outputs are produced at the original resolution unless it exceeds max_long_side_px, in which case the image is downscaled once for processing and delivery. The original file is never modified.",
+    "max_long_side_px": 1600
+  },
+
+  "clahe": {
+    "_note": "Applied to the L channel in CIELAB only. Never applied independently per RGB channel, which distorts fundus colour.",
+    "enabled": true,
+    "clip_limit": 2.0,
+    "tile_grid_size": [8, 8]
+  },
+
+  "illumination_normalization": {
+    "_note": "Low-frequency background estimated with a large Gaussian kernel inside the FOV, then divided out and rescaled. strength blends between the input (0.0) and the fully corrected image (1.0).",
+    "enabled": true,
+    "background_kernel_frac": 0.12,
+    "min_background_kernel": 31,
+    "strength": 0.65,
+    "target_mean": 128.0,
+    "clip_percentiles": [1.0, 99.0]
+  },
+
+  "denoising": {
+    "_note": "Bilateral filtering is the default because it preserves vessel and lesion edges far better than Gaussian or median filtering at comparable noise reduction. sigma_space is expressed as a fraction of the image diagonal so behaviour is resolution independent.",
+    "enabled": true,
+    "method": "bilateral",
+    "bilateral": {
+      "diameter": 0,
+      "sigma_color": 18,
+      "sigma_space_frac": 0.004,
+      "min_sigma_space": 3
+    },
+    "nlm": {
+      "h": 4,
+      "h_color": 4,
+      "template_window": 7,
+      "search_window": 15
+    }
+  },
+
+  "output": {
+    "format": "png",
+    "jpeg_quality": 95,
+    "preserve_fov_mask": true,
+    "_preserve_fov_mask_note": "Pixels outside the detected FOV are forced back to black after every stage so that enhancement does not amplify sensor noise in the surround."
+  },
+
+  "structure_preservation": {
+    "_note": "Engineering safeguard only. Compares mean Sobel edge magnitude inside the FOV before and after enhancement. A large drop suggests fine structure has been smoothed away; a very large rise suggests noise amplification.",
+    "enabled": true,
+    "min_edge_ratio": 0.70,
+    "max_edge_ratio": 3.50
+  }
+}

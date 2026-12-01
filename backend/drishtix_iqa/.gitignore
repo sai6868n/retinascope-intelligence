@@ -1,0 +1,6 @@
+outputs/quality/*
+outputs/enhancement/*
+!outputs/quality/.gitkeep
+!outputs/enhancement/.gitkeep
+__pycache__/
+*.pyc

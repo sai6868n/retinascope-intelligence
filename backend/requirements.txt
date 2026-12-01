@@ -1,0 +1,21 @@
+# PLACEHOLDER -- replace with your real requirements.txt (it has your exact
+# TensorFlow/Keras versions, which the models need). Best-effort list derived
+# from the imports in this codebase; enough to run /health and /api/review.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pydantic>=2.0
+tensorflow-cpu>=2.16
+numpy>=1.26
+pillow>=10.2
+
+# DrishtiX IQA (image quality + enhancement) — deterministic CV, no
+# additional model weights, just OpenCV for the image-processing pipeline.
+opencv-python-headless>=4.8
+
+# tensorflow==<your trained version>   # needed for the real models
+# Optional, only for RETINASCOPE_LLM=local (Step 6):
+# torch
+# transformers
+# peft
+# accelerate

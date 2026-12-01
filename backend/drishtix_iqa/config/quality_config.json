@@ -1,0 +1,178 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "status": "INITIAL ENGINEERING CONFIGURATION",
+    "note": "These thresholds and weights are initial engineering values selected from algorithmic calibration on synthetic degradations. They are NOT clinically validated. Re-run scripts/calibrate_quality.py on a representative sample of your own fundus images before demonstration."
+  },
+
+  "working_resolution": {
+    "_note": "Quality metrics are computed at a fixed working resolution so that scores are comparable across cameras and image sizes. Focus metrics in particular are strongly resolution dependent.",
+    "long_side_px": 1024,
+    "min_long_side_px": 256
+  },
+
+  "fov": {
+    "_note": "Algorithmic region-of-interest detection. This is an image-processing mask, NOT a clinical anatomical boundary.",
+    "blur_kernel": 5,
+    "otsu_fallback_threshold": 18,
+    "min_absolute_threshold": 10,
+    "max_absolute_threshold": 60,
+    "morph_kernel_frac": 0.012,
+    "min_plausible_coverage_percent": 5.0,
+    "max_plausible_coverage_percent": 99.5,
+    "erosion_frac": 0.02,
+    "_erosion_note": "FOV mask is eroded before metric computation so the high-gradient retinal rim does not contaminate focus/illumination statistics.",
+    "coverage_score": {
+      "poor_below_percent": 20.0,
+      "good_above_percent": 45.0
+    },
+    "completeness_score": {
+      "_note": "completeness = FOV area / area of minimum enclosing circle. A full retinal disc approaches 1.0; a cropped or truncated field falls well below.",
+      "poor_below": 0.60,
+      "good_above": 0.88
+    },
+    "subscore_weights": {
+      "coverage": 0.45,
+      "completeness": 0.55
+    }
+  },
+
+  "focus": {
+    "_note": "Two complementary sharpness metrics, computed on the green channel inside the eroded FOV at working resolution. Mapping anchors are log10 scaled because both metrics span orders of magnitude.",
+    "channel": "green",
+    "median_prefilter": {
+      "_note": "A 3x3 median filter is applied before the derivative metrics. Sensor noise is high-frequency and inflates both Laplacian variance and gradient energy dramatically - a noisy image can otherwise outscore a clean one. The median filter suppresses that inflation while leaving genuine edges intact, so blur discrimination is preserved.",
+      "enabled": true,
+      "kernel": 3
+    },
+    "noise": {
+      "_note": "Immerkaer fast noise estimator: convolution with a difference-of-Laplacians kernel that cancels smooth image content, leaving an estimate of additive noise sigma. Reported separately and used to discount the focus score, because noise fakes sharpness. Anchors require recalibration on your own camera.",
+      "acceptable_sigma": 4.0,
+      "severe_sigma": 22.0,
+      "max_focus_discount": 0.65
+    },
+    "laplacian_variance": {
+      "poor_below": 15.0,
+      "good_above": 180.0
+    },
+    "gradient_energy": {
+      "poor_below": 60.0,
+      "good_above": 900.0
+    },
+    "subscore_weights": {
+      "laplacian": 0.6,
+      "gradient": 0.4
+    },
+    "status_bands": {
+      "good_at_or_above": 70.0,
+      "fair_at_or_above": 45.0
+    },
+    "critical_below": 30.0
+  },
+
+  "illumination": {
+    "_note": "All statistics are computed on the CIELAB L* channel rescaled to 0-255, inside the eroded FOV only. Black surround is excluded.",
+    "target_mean": {
+      "ideal_low": 85.0,
+      "ideal_high": 165.0,
+      "hard_low": 40.0,
+      "hard_high": 215.0
+    },
+    "dynamic_range": {
+      "poor_below": 45.0,
+      "good_above": 120.0
+    },
+    "uniformity": {
+      "_note": "Coefficient of variation of regional means across a grid of valid FOV cells. Lower is more uniform.",
+      "grid": 5,
+      "min_valid_cell_fraction": 0.5,
+      "cv_good_below": 0.16,
+      "cv_poor_above": 0.42
+    },
+    "dark_pixel_value": 30,
+    "bright_pixel_value": 242,
+    "dark_pixel_percent_max": 25.0,
+    "bright_pixel_percent_max": 8.0,
+    "subscore_weights": {
+      "exposure": 0.40,
+      "dynamic_range": 0.25,
+      "uniformity": 0.35
+    },
+    "status_bands": {
+      "good_at_or_above": 70.0,
+      "fair_at_or_above": 45.0
+    },
+    "critical_below": 30.0
+  },
+
+  "retinal_visibility": {
+    "_note": "Visibility is distinct from field of view: a large FOV can still be hazy, low contrast or washed out.",
+    "global_contrast": {
+      "poor_below": 12.0,
+      "good_above": 42.0
+    },
+    "local_contrast": {
+      "_note": "RMS of (image - gaussian low pass) inside FOV.",
+      "poor_below": 3.0,
+      "good_above": 14.0
+    },
+    "entropy": {
+      "poor_below": 4.0,
+      "good_above": 6.8
+    },
+    "edge_strength": {
+      "poor_below": 4.0,
+      "good_above": 22.0
+    },
+    "valid_pixel_percent": {
+      "poor_below": 65.0,
+      "good_above": 92.0
+    },
+    "subscore_weights": {
+      "global_contrast": 0.22,
+      "local_contrast": 0.26,
+      "entropy": 0.18,
+      "edge_strength": 0.20,
+      "valid_pixels": 0.14
+    },
+    "status_bands": {
+      "good_at_or_above": 70.0,
+      "fair_at_or_above": 45.0
+    },
+    "critical_below": 30.0
+  },
+
+  "artifacts": {
+    "_note": "Supporting warnings only. These metrics must never be used to assert the presence or absence of any medical abnormality.",
+    "near_black_value": 12,
+    "near_white_value": 248,
+    "saturation_s_min": 200,
+    "saturation_v_min": 200,
+    "warn_clipping_percent": 3.0,
+    "warn_saturation_percent": 6.0,
+    "warn_near_black_percent": 20.0,
+    "warn_near_white_percent": 5.0
+  },
+
+  "weights": {
+    "_note": "Contribution of each dimension to the overall score. Focus and retinal visibility carry the most weight because they most directly limit whether lesions are resolvable. Weights must sum to 1.0.",
+    "focus": 0.32,
+    "illumination": 0.24,
+    "fov": 0.18,
+    "retinal_visibility": 0.26
+  },
+
+  "decision": {
+    "_note": "Rule-based decision layer. A single slightly sub-ideal metric must not by itself reject an image.",
+    "pass_overall_at_or_above": 65.0,
+    "review_overall_at_or_above": 45.0,
+    "critical_overall_below": 45.0,
+    "max_review_flags_before_recapture": 3,
+    "fov_critical_coverage_percent": 12.0,
+    "fov_critical_completeness": 0.60,
+    "illumination_critical_mean_low": 35.0,
+    "illumination_critical_mean_high": 225.0,
+    "illumination_critical_dark_percent": 55.0,
+    "illumination_critical_bright_percent": 22.0
+  }
+}

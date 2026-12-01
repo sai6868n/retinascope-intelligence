@@ -1,0 +1,29 @@
+# Virtual environments
+venv/
+.venv/
+env/
+backend/venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Model weights, data, uploads
+*.pt
+*.pth
+*.h5
+*.keras
+*.onnx
+data/
+uploads/
+
+# Frontend
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+.vscode/

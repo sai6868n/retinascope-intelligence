@@ -1,0 +1,6 @@
+{
+  "overlayAlpha": 0.45,
+  "colormap": "JET",
+  "displaySize": [448, 448],
+  "note": "Initial engineering configuration for visualization only (opacity, colormap, display resolution). Does not affect the Grad-CAM computation itself."
+}

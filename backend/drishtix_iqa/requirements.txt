@@ -1,0 +1,14 @@
+# DrishtiX AI - Image Quality & Enhancement module
+#
+# The core services depend only on the first three. FastAPI/uvicorn are needed
+# only for the standalone dev server in app.py and the routes package; if the
+# host DrishtiX backend already has them, nothing new is required.
+
+numpy>=1.24
+opencv-python-headless>=4.8
+Pillow>=10.0
+
+# API layer (already present in the existing DrishtiX FastAPI backend)
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9

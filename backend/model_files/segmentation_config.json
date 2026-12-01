@@ -1,0 +1,63 @@
+{
+    "project": "DrishtiX AI",
+    "component": "IDRiD Retinal Segmentation",
+    "model": {
+        "architecture": "EfficientNetB0 U-Net",
+        "input_size": [
+            768,
+            768,
+            3
+        ],
+        "output_channels": 5,
+        "activation": "sigmoid",
+        "checkpoint": "best_stage2.keras"
+    },
+    "classes": [
+        "Microaneurysms",
+        "Haemorrhages",
+        "Hard Exudates",
+        "Soft Exudates",
+        "Optic Disc"
+    ],
+    "training": {
+        "stage": "Stage 2 fine-tuning",
+        "optimizer": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0001,
+        "batch_size": 1,
+        "image_size": 768
+    },
+    "loss": {
+        "tversky_weight": 0.45,
+        "dice_weight": 0.45,
+        "focal_weight": 0.1,
+        "tversky_alpha": 0.7,
+        "tversky_beta": 0.3,
+        "class_weights": [
+            3.0,
+            1.8,
+            1.3,
+            1.3,
+            0.6
+        ]
+    },
+    "dataset": {
+        "name": "IDRiD",
+        "segmentation_total": 81,
+        "training_images": 54,
+        "validation_images": 12,
+        "official_test_images": 27,
+        "soft_exudate_test_annotations": 14
+    },
+    "test_performance": {
+        "mean_dice": 0.4874,
+        "mean_iou": 0.3826,
+        "microaneurysms_dice": 0.4058,
+        "haemorrhages_dice": 0.3715,
+        "hard_exudates_dice": 0.6188,
+        "soft_exudates_dice": 0.1033,
+        "optic_disc_dice": 0.9378
+    },
+    "status": "final prototype segmentation model",
+    "clinical_note": "Research prototype. Not independently clinically validated. Requires ophthalmologist confirmation."
+}

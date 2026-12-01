@@ -1,0 +1,11 @@
+{
+  "kbVersion": "0.1",
+  "note": "Seed list: names and cities only. Every entry is verified=false until you confirm the details on the centre's official website and fill in website, verifiedOn and sourceUrl. Unverified entries are hidden by default. For rural referral, also add district hospitals and NPCBVI-linked centres for each state you serve.",
+  "centres": [
+    {"id": "lvpei", "name": "L V Prasad Eye Institute", "city": "Hyderabad", "state": "Telangana", "level": "tertiary", "website": null, "verified": false, "verifiedOn": null, "sourceUrl": null},
+    {"id": "sankara-nethralaya", "name": "Sankara Nethralaya", "city": "Chennai", "state": "Tamil Nadu", "level": "tertiary", "website": null, "verified": false, "verifiedOn": null, "sourceUrl": null},
+    {"id": "aravind", "name": "Aravind Eye Hospital", "city": "Madurai", "state": "Tamil Nadu", "level": "tertiary", "website": null, "verified": false, "verifiedOn": null, "sourceUrl": null},
+    {"id": "narayana-nethralaya", "name": "Narayana Nethralaya", "city": "Bengaluru", "state": "Karnataka", "level": "tertiary", "website": null, "verified": false, "verifiedOn": null, "sourceUrl": null},
+    {"id": "aiims-rpc", "name": "Dr. Rajendra Prasad Centre for Ophthalmic Sciences, AIIMS", "city": "New Delhi", "state": "Delhi", "level": "tertiary", "website": null, "verified": false, "verifiedOn": null, "sourceUrl": null}
+  ]
+}

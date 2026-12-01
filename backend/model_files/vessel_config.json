@@ -1,0 +1,43 @@
+{
+  "project": "DrishtiX AI",
+  "component": "DRIVE Retinal Vessel Segmentation",
+  "model": {
+    "architecture": "EfficientNetB0 U-Net",
+    "input_size": [512, 512, 3],
+    "output_channels": 1,
+    "activation": "sigmoid",
+    "checkpoint": "drive_vessel_model.keras",
+    "verified_from_config_json": {
+      "note": "Confirmed by unzipping the .keras archive and reading its own config.json, not assumed.",
+      "input_layer": "fundus_image, batch_shape (None,512,512,3)",
+      "output_layer": "vessel_probability, Conv2D(1,1x1,activation=sigmoid)",
+      "preprocessing_chain": "input_scale(scale=1,offset=0, no-op) -> rescaling(scale=1/255) -> normalization(ImageNet stats baked into weights) -> rescaling_1(per-channel 1/std) -- i.e. raw [0,255] input expected, same convention as the APTOS classifier",
+      "decoder": "4 upsample+concat+conv decoder stages with encoder skip connections (decoder4..decoder1), consistent with a genuine U-Net, not a bare encoder"
+    }
+  },
+  "vessel_threshold": 0.50,
+  "training": {
+    "stage": "Stage 2 fine-tuning",
+    "note": "Selected model per project README.txt: Stage 2 fine-tuned EfficientNetB0 U-Net."
+  },
+  "dataset": {
+    "name": "DRIVE",
+    "training_images": 20,
+    "official_test_images": 20
+  },
+  "validation_performance": {
+    "note": "VALIDATION set, not the official DRIVE test set -- the official test set's ground-truth vessel masks were not available locally, so no test Dice/IoU/etc. could be computed. Do not present these as official-test or independently-validated numbers.",
+    "dice": 0.7790,
+    "iou": 0.6381,
+    "sensitivity": 0.7554,
+    "specificity": 0.9734,
+    "precision": 0.8080
+  },
+  "official_test_inference": {
+    "note": "20/20 official DRIVE test images processed for inference only -- no ground truth available locally, so no accuracy metric exists for this set. See official_test_inference_manifest.csv for per-image predicted vessel coverage and inference time.",
+    "images_processed": 20,
+    "ground_truth_available": false
+  },
+  "status": "final prototype segmentation model",
+  "clinical_note": "Research prototype. Not independently clinically validated. Requires ophthalmologist confirmation."
+}

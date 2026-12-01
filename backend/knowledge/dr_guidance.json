@@ -1,0 +1,129 @@
+{
+  "kbVersion": "0.1",
+  "reviewStatus": "DRAFT_NEEDS_CLINICAL_REVIEW",
+  "referencesToCheckAgainst": [
+    "ICO Guidelines for Diabetic Eye Care",
+    "AAO Diabetic Retinopathy Preferred Practice Pattern",
+    "WHO guidance on diabetic retinopathy screening",
+    "India National Programme for Control of Blindness and Visual Impairment (NPCBVI) material"
+  ],
+  "grades": {
+    "0": {
+      "severityExplanation": "The AI did not detect signs of diabetic retinopathy in this image. This does not rule out eye disease, and people with diabetes still need regular eye checks.",
+      "urgency": {
+        "code": "ROUTINE",
+        "text": "Repeat eye screening about once a year, or as advised by your doctor."
+      },
+      "whatToDoNext": [
+        "Keep your next routine eye screening appointment."
+      ],
+      "treatmentInfo": null,
+      "mustMention": [
+        "year|routine|regular"
+      ]
+    },
+    "1": {
+      "severityExplanation": "The AI found patterns that may indicate mild diabetic retinopathy. At this stage the changes are usually small and vision is often not affected. Good diabetes control helps prevent progression.",
+      "urgency": {
+        "code": "ROUTINE_FOLLOWUP",
+        "text": "Repeat eye screening at the interval your doctor advises (commonly 6 to 12 months)."
+      },
+      "whatToDoNext": [
+        "Tell your diabetes doctor about this result.",
+        "Keep your next scheduled eye screening."
+      ],
+      "treatmentInfo": null,
+      "mustMention": [
+        "doctor"
+      ]
+    },
+    "2": {
+      "severityExplanation": "The AI found patterns that may indicate moderate diabetic retinopathy, meaning more widespread damage to the small blood vessels of the retina, such as bleeding or leakage. Vision can still seem normal at this stage, which is why an examination matters.",
+      "urgency": {
+        "code": "REFER",
+        "text": "See an eye specialist (ophthalmologist) for a full dilated eye examination. Do not wait for the next routine check."
+      },
+      "whatToDoNext": [
+        "Book an appointment with an ophthalmologist.",
+        "Take this report with you.",
+        "Tell your diabetes doctor about this result."
+      ],
+      "treatmentInfo": "Whether treatment is needed depends on the specialist's examination. Some people need monitoring only; others need treatment.",
+      "mustMention": [
+        "do not wait|examination"
+      ]
+    },
+    "3": {
+      "severityExplanation": "The AI found patterns that may indicate severe diabetic retinopathy, meaning many blood vessels in the retina may be damaged or blocked. There is a high risk that it can progress to the proliferative stage, which can threaten sight. Vision can still seem normal at this stage.",
+      "urgency": {
+        "code": "REFER_PROMPT",
+        "text": "See an ophthalmologist promptly, as soon as an appointment can be arranged."
+      },
+      "whatToDoNext": [
+        "Arrange an ophthalmologist appointment as soon as possible.",
+        "Take this report with you.",
+        "Tell your diabetes doctor about this result."
+      ],
+      "treatmentInfo": "The ophthalmologist will decide on treatment after examination. Options can include laser treatment, medicines injected into the eye, or surgery.",
+      "mustMention": [
+        "promptly|as soon as"
+      ]
+    },
+    "4": {
+      "severityExplanation": "The AI found patterns that may indicate proliferative diabetic retinopathy, the most advanced stage, in which abnormal new blood vessels can grow on the retina. These can bleed and cause scarring and serious vision loss.",
+      "urgency": {
+        "code": "REFER_URGENT",
+        "text": "See an ophthalmologist urgently."
+      },
+      "whatToDoNext": [
+        "Arrange an urgent ophthalmologist appointment.",
+        "Take this report with you.",
+        "Tell your diabetes doctor about this result."
+      ],
+      "treatmentInfo": "The ophthalmologist will decide on treatment after examination. Options can include laser treatment, medicines injected into the eye, or surgery.",
+      "mustMention": [
+        "urgent"
+      ]
+    }
+  },
+  "special": {
+    "recapture": {
+      "severityExplanation": "The image was not good enough for the AI to assess. This is not a normal or abnormal result.",
+      "urgency": {
+        "code": "RECAPTURE",
+        "text": "Retake the retinal photo following the on-screen guidance."
+      },
+      "whatToDoNext": [
+        "Retake the photo.",
+        "If a clear image cannot be obtained, refer for an in-person eye examination."
+      ],
+      "treatmentInfo": null
+    },
+    "unavailable": {
+      "severityExplanation": "The AI could not produce a diabetic retinopathy result for this image.",
+      "urgency": {
+        "code": "UNAVAILABLE",
+        "text": "Have the person examined by an eye care professional."
+      },
+      "whatToDoNext": [
+        "Arrange an in-person eye examination."
+      ],
+      "treatmentInfo": null
+    }
+  },
+  "common": {
+    "lifestyle": [
+      "Keep blood sugar within the range your doctor has set and take diabetes medicines as prescribed.",
+      "Have blood pressure and cholesterol checked and controlled, as they also affect the eyes.",
+      "Avoid smoking and tobacco.",
+      "Attend all scheduled eye and diabetes check-ups, even if your vision seems fine.",
+      "Do not use eye drops, home remedies or herbal treatments to treat diabetic retinopathy. Use only what an eye specialist prescribes."
+    ],
+    "warningSigns": [
+      "Sudden loss of vision, or a dark curtain or shadow over part of your vision.",
+      "Many new floaters or flashes of light.",
+      "Sudden eye pain or redness with blurred vision."
+    ],
+    "warningSignsAction": "If any of these happen, seek emergency eye care immediately."
+  }
+}
